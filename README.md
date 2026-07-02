@@ -40,6 +40,5 @@
 * **極端天氣影響**: 強烈陽光倒影或大雨導致路面反光時，HSV 顏色過濾可能出現誤判。
 * **複雜路況**: 標線模糊或道路顏色與周邊建築過於接近時，可能導致邊緣偵測失效。
 
-## 5. 未來優化方向 (Future Work)
-* **深度學習整合**: 未來可考慮引入 U-Net 等語意分割模型，將準確率從傳統影像處理提升至 AI 級別。
-* **時間平滑化 (Temporal Smoothing)**: 若應用於影片流，可加入幀間 (Frame-to-Frame) 平滑演算法，消除閃爍雜訊。
+## 5. 結果
+[道路辨識結果](https://github.com/milk1004/road/blob/main/output/processed_messageImage_1782969471142_0.jpg)
