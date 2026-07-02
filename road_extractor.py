@@ -81,13 +81,20 @@ def extract_road_original(img):
     return np.vstack((np.hstack((img_disp, edges_disp)), np.hstack((mask_disp, result_disp))))
 
 # ==========================================
-# 主程式
+# 主程式 (修改版)
 # ==========================================
 if __name__ == "__main__":
     folder_path = r"C:\Users\leoli\Desktop\road"
+    # 設定輸出資料夾路徑
+    output_folder = os.path.join(folder_path, "output")
+    
     if not os.path.exists(folder_path):
         print(f"找不到資料夾: {folder_path}")
     else:
+        # 如果輸出資料夾不存在，則建立它
+        if not os.path.exists(output_folder):
+            os.makedirs(output_folder)
+            
         image_files = [os.path.join(folder_path, f) for f in os.listdir(folder_path) 
                        if f.lower().endswith(('.jpg', '.jpeg', '.png'))]
         
@@ -96,10 +103,23 @@ if __name__ == "__main__":
         else:
             window_name = "Robust Road Detector"
             cv2.namedWindow(window_name, cv2.WINDOW_NORMAL)
+            
             for file_path in image_files:
                 print(f"正在處理: {os.path.basename(file_path)}")
                 img = cv2.imdecode(np.fromfile(file_path, dtype=np.uint8), cv2.IMREAD_COLOR)
+                
                 if img is not None:
-                    cv2.imshow(window_name, extract_road_original(img))
+                    # 取得處理後的結果影像
+                    result_img = extract_road_original(img)
+                    
+                    # 顯示結果
+                    cv2.imshow(window_name, result_img)
+                    
+                    # --- 新增：儲存圖片 ---
+                    save_path = os.path.join(output_folder, f"processed_{os.path.basename(file_path)}")
+                    cv2.imwrite(save_path, result_img)
+                    print(f"已儲存至: {save_path}")
+                    # ---------------------
+                    
                     if cv2.waitKey(0) == 27: break
             cv2.destroyAllWindows()
