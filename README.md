@@ -41,4 +41,4 @@
 * **複雜路況**: 標線模糊或道路顏色與周邊建築過於接近時，可能導致邊緣偵測失效。
 
 ## 5. 結果
-[道路辨識結果](https://github.com/milk1004/road/blob/main/output/processed_messageImage_1782969471142_0.jpg)
+[道路辨識結果_上面output還有其他結果](https://github.com/milk1004/road/blob/main/output/processed_messageImage_1782969471142_0.jpg)
